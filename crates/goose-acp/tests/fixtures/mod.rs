@@ -220,7 +220,7 @@ pub async fn spawn_acp_server_in_process(
         GooseAcpAgent::new(
             provider_factory,
             builtins.to_vec(),
-            data_root.to_path_buf(),
+            goose::session::SessionManager::new(data_root.to_path_buf()),
             data_root.to_path_buf(),
             goose_mode,
             true,

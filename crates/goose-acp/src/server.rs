@@ -298,12 +298,12 @@ impl GooseAcpAgent {
     pub async fn new(
         provider_factory: ProviderConstructor,
         builtins: Vec<String>,
-        data_dir: std::path::PathBuf,
+        session_manager: SessionManager,
         config_dir: std::path::PathBuf,
         goose_mode: goose::config::GooseMode,
         disable_session_naming: bool,
     ) -> Result<Self> {
-        let session_manager = Arc::new(SessionManager::new(data_dir));
+        let session_manager = Arc::new(session_manager);
         let permission_manager = Arc::new(PermissionManager::new(config_dir.clone()));
 
         Ok(Self {

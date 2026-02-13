@@ -15,7 +15,7 @@ path = "src/bin/server.rs"
 workspace = true
 
 [dependencies]
-goose = { path = "../goose" }
+goose = { path = "../goose", features = ["mongodb"] }
 goose-mcp = { path = "../goose-mcp" }
 rmcp = { workspace = true }
 sacp = "10.1.0"

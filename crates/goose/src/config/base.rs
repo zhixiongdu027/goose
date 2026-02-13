@@ -978,6 +978,30 @@ config_value!(GOOSE_MAX_ACTIVE_AGENTS, usize);
 config_value!(GOOSE_DISABLE_SESSION_NAMING, bool);
 config_value!(GEMINI3_THINKING_LEVEL, String);
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SessionStorageConfig {
+    #[serde(default = "default_backend")]
+    pub backend: String,
+    pub mongodb_uri: Option<String>,
+    pub mongodb_database: Option<String>,
+}
+
+fn default_backend() -> String {
+    "sqlite".to_string()
+}
+
+impl Default for SessionStorageConfig {
+    fn default() -> Self {
+        Self {
+            backend: default_backend(),
+            mongodb_uri: None,
+            mongodb_database: None,
+        }
+    }
+}
+
+config_value!(GOOSE_SESSION_STORAGE, SessionStorageConfig);
+
 /// Load init-config.yaml from workspace root if it exists.
 /// This function is shared between the config recovery and the init_config endpoint.
 pub fn load_init_config_from_workspace() -> Result<Mapping, ConfigError> {

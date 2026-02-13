@@ -69,7 +69,7 @@ pub async fn run_initialize_without_provider() {
         GooseAcpAgent::new(
             provider_factory,
             vec![],
-            temp_dir.path().to_path_buf(),
+            goose::session::SessionManager::new(temp_dir.path().to_path_buf()),
             temp_dir.path().to_path_buf(),
             GooseMode::Auto,
             false,
